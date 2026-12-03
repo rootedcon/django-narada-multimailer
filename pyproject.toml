@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "django-narada-multimailer"
+version = "0.1.0a1"
+description = "Send email through several providers at once on top of django-anymail: routes, failover, provider circuit breaker and a database-backed delivery log. No message queue required."
+readme = "README.md"
+license = "BSD 3-Clause License"
+license-files = ["LICENSE"]
+authors = [{ name = "Román Ramírez", email = "rramirez@rootedcon.com" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Email",
+]
+dependencies = [
+    "Django>=5.0",
+    "django-anymail>=15.3",
+]
+
+[project.optional-dependencies]
+resend = ["django-anymail[resend]>=15.3"]
+sendgrid = ["django-anymail[sendgrid]>=15.3"]
+rq = ["django-rq"]
+celery = ["celery>=5.3"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/narada"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/narada", "tests", "docs", "README.md", "CHANGES.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = [".", "src"]
+testpaths = ["tests"]
